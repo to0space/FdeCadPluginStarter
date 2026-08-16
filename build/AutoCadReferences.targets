@@ -1,0 +1,29 @@
+<Project>
+  <Target Name="PrepareAutoCadReferences"
+          BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(DesignTimeBuild)' != 'true' And '$(FdeAutoCadRoot)' == ''"
+           Text="AutoCAD is not configured. Run scripts/bootstrap.ps1 first." />
+    <Error Condition="'$(DesignTimeBuild)' != 'true' And !Exists('$(FdeAutoCadRoot)\accoremgd.dll')"
+           Text="Missing AutoCAD assembly: $(FdeAutoCadRoot)\accoremgd.dll" />
+    <Error Condition="'$(DesignTimeBuild)' != 'true' And !Exists('$(FdeAutoCadRoot)\acdbmgd.dll')"
+           Text="Missing AutoCAD assembly: $(FdeAutoCadRoot)\acdbmgd.dll" />
+    <Error Condition="'$(DesignTimeBuild)' != 'true' And !Exists('$(FdeAutoCadRoot)\acmgd.dll')"
+           Text="Missing AutoCAD assembly: $(FdeAutoCadRoot)\acmgd.dll" />
+
+    <ItemGroup>
+      <Reference Include="accoremgd">
+        <HintPath>$(FdeAutoCadRoot)\accoremgd.dll</HintPath>
+        <Private>false</Private>
+      </Reference>
+      <Reference Include="acdbmgd">
+        <HintPath>$(FdeAutoCadRoot)\acdbmgd.dll</HintPath>
+        <Private>false</Private>
+      </Reference>
+      <Reference Include="acmgd">
+        <HintPath>$(FdeAutoCadRoot)\acmgd.dll</HintPath>
+        <Private>false</Private>
+      </Reference>
+    </ItemGroup>
+  </Target>
+</Project>
+

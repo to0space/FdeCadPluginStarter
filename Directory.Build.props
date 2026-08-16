@@ -1,0 +1,11 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory).local\AutoCad.props"
+          Condition="Exists('$(MSBuildThisFileDirectory).local\AutoCad.props')" />
+
+  <PropertyGroup>
+    <FdeTargetFramework Condition="'$(FdeTargetFramework)' == ''">net48</FdeTargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>
